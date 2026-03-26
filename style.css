@@ -1,0 +1,229 @@
+html {
+  font-size: 100%;
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #0f0f0f, #000) no-repeat fixed;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.header {
+  width: 100%;
+  padding: 0.625rem;
+}
+
+.hero, .container {
+  width: 100%;
+  max-width: 50rem;
+  margin: auto 0;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  margin: 0 0 0.5rem 0;
+}
+
+.green {
+  color: #00ff88;
+}
+
+.hero h2 {
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: bold;
+  margin: 0;
+}
+
+.hero p {
+  color: #aaa;
+  margin: 1.5rem 0;
+  font-size: 1.1rem;
+}
+
+.buttons {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.9rem 2rem;
+  border-radius: 2rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.primary {
+  background: #00ff88;
+  color: black;
+  box-shadow: 0 0 1.25rem rgba(0, 255, 136, 0.4);
+}
+
+.primary:hover {
+  box-shadow: 0 0 2.5rem #00ff88;
+  transform: scale(1.05);
+}
+
+.secondary {
+  border: 1px solid #333;
+  color: white;
+}
+
+.secondary:hover {
+  border-color: #00ff88;
+  box-shadow: 0 0 1rem rgba(0, 255, 136, 0.3);
+}
+
+.page-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 2rem;
+}
+
+.skills-list {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  margin: 0 auto 2rem auto;
+  max-width: 35rem;
+  width: 100%;
+}
+
+.skills-list li {
+  background: rgba(255, 255, 255, 0.05);
+  margin-bottom: 0.7rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border-left: 0.25rem solid #00ff88;
+  font-size: 1.125rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+  width: 100%;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid #333;
+  text-align: left;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  border-color: #00ff88;
+  box-shadow: 0 0 1rem rgba(0, 255, 136, 0.2);
+}
+
+.project-card h3 {
+  margin-top: 0;
+  color: #00ff88;
+  font-size: 1.25rem;
+}
+
+.project-card p {
+  flex-grow: 1;
+  line-height: 1.5;
+  color: #ccc;
+  margin: 0.5rem 0;
+}
+
+.green-link {
+  color: #00ff88;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.info-block {
+  text-align: left;
+  margin-bottom: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.25rem;
+  border-radius: 1rem;
+}
+
+.info-block h3 {
+  color: #00ff88;
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.info-block p {
+  line-height: 1.5;
+  margin: 0.5rem 0 0 0;
+}
+/* АДАПТИВНІСТЬ (MOBILE-FIRST ТУТ ВЖЕ Є, ДОДАЄМО КОРЕКЦІЇ) */
+
+@media (max-width: 768px) {
+  body {
+    padding: 1rem 0.5rem; /* Зменшуємо падінги на мобілках */
+  }
+
+  .hero, .container {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 2.5rem; /* Фіксований розмір для маленьких екранів */
+  }
+
+  .buttons {
+    flex-direction: column; /* Кнопки стають одна під одною */
+    width: 100%;
+    max-width: 20rem; /* Щоб кнопки не були надто широкими */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn {
+    width: 100%; /* Кнопки займають всю ширину контейнера */
+    text-align: center;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr; /* Тільки одна колонка для проектів */
+    gap: 1rem;
+  }
+
+  .skills-list li {
+    font-size: 1rem;
+    padding: 0.8rem;
+  }
+}
+
+/* Для зовсім маленьких екранів (iPhone SE тощо) */
+@media (max-width: 380px) {
+  h1 {
+    font-size: 2rem;
+  }
+  
+  .hero h2 {
+    font-size: 1.2rem;
+  }
+}
